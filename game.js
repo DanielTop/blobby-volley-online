@@ -26,6 +26,10 @@ const AI_REACTION_DELAY = 100; // ms
 const AI_SKILL = 0.85; // 0-1, higher = better
 let lastAIUpdate = 0;
 
+// Network interpolation
+const LERP_SPEED = 0.3; // Smoothing factor (0-1, higher = faster)
+let opponentTarget = { x: 0, y: 0 };
+
 let score = { p1: 0, p2: 0 };
 
 // Players
@@ -111,14 +115,18 @@ function startOnline() {
         if (mySide === 'right') {
             ball.x = W * 3/4;
         }
+        // Initialize opponent target position
+        const opponent = mySide === 'left' ? player2 : player1;
+        opponentTarget.x = opponent.x;
+        opponentTarget.y = opponent.y;
         gameRunning = true;
         gameLoop();
     });
 
     socket.on('opponent_update', (data) => {
-        const opponent = mySide === 'left' ? player2 : player1;
-        opponent.x = data.x;
-        opponent.y = data.y;
+        // Store target position for interpolation
+        opponentTarget.x = data.x;
+        opponentTarget.y = data.y;
     });
 
     socket.on('ball_update', (data) => {
@@ -250,6 +258,16 @@ function updateAI() {
             player2.vx = 0;
         }
     }
+}
+
+function interpolateOpponent() {
+    if (gameMode !== 'online') return;
+
+    const opponent = mySide === 'left' ? player2 : player1;
+
+    // Smooth interpolation to target position
+    opponent.x += (opponentTarget.x - opponent.x) * LERP_SPEED;
+    opponent.y += (opponentTarget.y - opponent.y) * LERP_SPEED;
 }
 
 function handleInput() {
@@ -489,6 +507,7 @@ function gameLoop() {
     if (!gameRunning) return;
 
     handleInput();
+    interpolateOpponent();
     updatePhysics();
     draw();
 
