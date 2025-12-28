@@ -1,28 +1,105 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-    <meta charset="utf-8" />
-    <meta http-equiv="X-UA-Compatible" content="IE=edge" />
-    <meta content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=1" name="viewport" />
-    <script>
-        var Module = {};
-        var __cargo_web = {};
-        Object.defineProperty( Module, 'canvas', {
-            get: function() {
-                if( __cargo_web.canvas ) {
-                    return __cargo_web.canvas;
-                }
-
-                var canvas = document.createElement( 'canvas' );
-                document.querySelector( 'body' ).appendChild( canvas );
-                __cargo_web.canvas = canvas;
-
-                return canvas;
-            }
-        });
-    </script>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Blobby Volley Online</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(180deg, #1a1a2e 0%, #16213e 100%);
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: white;
+        }
+        h1 {
+            font-size: 2.5em;
+            margin-bottom: 10px;
+            text-shadow: 0 0 20px rgba(255,255,255,0.3);
+        }
+        #game-container {
+            position: relative;
+        }
+        canvas {
+            border-radius: 10px;
+            box-shadow: 0 10px 40px rgba(0,0,0,0.5);
+        }
+        #score {
+            font-size: 2em;
+            margin: 15px 0;
+            display: flex;
+            gap: 50px;
+            justify-content: center;
+        }
+        #score span {
+            min-width: 50px;
+            text-align: center;
+        }
+        .p1-score { color: #ff6b6b; }
+        .p2-score { color: #4ecdc4; }
+        #status {
+            font-size: 1.2em;
+            color: #888;
+            margin-top: 10px;
+        }
+        #menu {
+            text-align: center;
+        }
+        .btn {
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            border: none;
+            color: white;
+            padding: 15px 40px;
+            font-size: 1.2em;
+            border-radius: 30px;
+            cursor: pointer;
+            margin: 10px;
+            transition: transform 0.2s, box-shadow 0.2s;
+        }
+        .btn:hover {
+            transform: scale(1.05);
+            box-shadow: 0 5px 20px rgba(102, 126, 234, 0.5);
+        }
+        #controls {
+            margin-top: 20px;
+            color: #666;
+            font-size: 0.9em;
+        }
+        .hidden { display: none !important; }
+    </style>
 </head>
 <body>
-    <script src="rustyvolley.js"></script>
+    <h1>Blobby Volley</h1>
+
+    <div id="menu">
+        <button class="btn" onclick="startVsCPU()">Play vs CPU</button>
+        <button class="btn" onclick="startLocal()">Local (2 Players)</button>
+        <button class="btn" onclick="startOnline()">Online Match</button>
+    </div>
+
+    <div id="game-container" class="hidden">
+        <div id="score">
+            <span class="p1-score" id="p1-score">0</span>
+            <span>:</span>
+            <span class="p2-score" id="p2-score">0</span>
+        </div>
+        <canvas id="game" width="800" height="500"></canvas>
+        <div id="status"></div>
+    </div>
+
+    <div id="controls">
+        <p>Player 1: W A D | Player 2: Arrow Keys</p>
+    </div>
+
+    <script src="/socket.io/socket.io.js"></script>
+    <script src="game.js"></script>
 </body>
 </html>

@@ -1,0 +1,10 @@
+{
+  "sessions": {
+    "bb10ee9b-2a0e-49e3-9009-cb4e80635ecd": {
+      "count": 2,
+      "started": "2025-12-27T23:29:13",
+      "last_checkpoint": 0,
+      "last_activity": "2025-12-27T23:30:23"
+    }
+  }
+}
