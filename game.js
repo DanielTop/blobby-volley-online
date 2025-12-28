@@ -12,7 +12,7 @@ const NET_WIDTH = 10;
 const BLOB_RADIUS = 40;
 const BALL_RADIUS = 20;
 const JUMP_FORCE = -12;
-const MOVE_SPEED = 8;
+const MOVE_SPEED = 6;
 const WINNING_SCORE = 15;
 
 // Game state
